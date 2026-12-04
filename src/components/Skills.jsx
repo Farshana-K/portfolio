@@ -1,152 +1,32 @@
-import { motion } from 'framer-motion';
+import { motion } from 'framer-motion'
+import { skills } from '../data.js'
+import Section from './Section.jsx'
 
-const Skills = () => {
-  const skillCategories = [
-    {
-      title: 'Frontend',
-      skills: [
-        'React.js',
-        'TypeScript',
-        'JavaScript',
-        'HTML5',
-        'CSS3',
-        'Tailwind CSS',
-        'Redux Toolkit',
-        'Bootstrap',
-        'Framer Motion',
-      ],
-    },
-    {
-      title: 'Backend',
-      skills: [
-        'Node.js',
-        'Express.js',
-        'REST APIs',
-        'JWT',
-        'Authentication',
-        'Session Management',
-        'OTP Verification',
-      ],
-    },
-    {
-      title: 'Database',
-      skills: ['MongoDB', 'Mongoose', 'SQL'],
-    },
-    {
-      title: 'Architecture & Concepts',
-      skills: [
-        'Clean Architecture',
-        'MVC',
-        'OOP',
-        'SOLID',
-        'Repository Pattern',
-        'Dependency Injection',
-        'DSA',
-      ],
-    },
-    {
-      title: 'AI',
-      skills: ['LangChain', 'Generative AI', 'AI Agents'],
-    },
-    {
-      title: 'Cloud & Deployment',
-      skills: [
-        'AWS',
-        'EC2',
-        'Azure',
-        'Nginx',
-        'PM2',
-        'Vercel',
-        'Render',
-      ],
-    },
-    {
-      title: 'Tools',
-      skills: ['Git', 'GitHub', 'Postman', 'Figma', 'Vite', 'NPM'],
-    },
-  ];
+const all = skills.flatMap((g) => g.items)
 
+export default function Skills() {
   return (
-    <section id="skills" className="section">
-      <div className="container">
-        <motion.h2
-          className="section-title"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          Technical <span className="text-accent">Skills.</span>
-        </motion.h2>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          style={{
-            maxWidth: '650px',
-            marginBottom: '3rem',
-          }}
-        >
-          Technologies and concepts I use to design, develop, and deploy
-          full-stack applications.
-        </motion.p>
-
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '1.5rem',
-          }}
-        >
-          {skillCategories.map((category, idx) => (
-            <motion.div
-              key={category.title}
-              className="card"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.05 }}
-            >
-              <h3
-                style={{
-                  marginBottom: '1.25rem',
-                  color: 'var(--text-primary)',
-                  fontSize: '1.15rem',
-                  borderBottom: '1px solid var(--border-color)',
-                  paddingBottom: '0.7rem',
-                }}
-              >
-                {category.title}
-              </h3>
-
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '8px',
-                }}
-              >
-                {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    style={{
-                      background: 'var(--bg-tertiary)',
-                      padding: '7px 11px',
-                      borderRadius: '5px',
-                      fontSize: '0.85rem',
-                      color: 'var(--text-secondary)',
-                    }}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+    <Section id="skills" title="Skills">
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[...all, ...all].map((s, i) => <span key={i}>{s}</span>)}
         </div>
       </div>
-    </section>
-  );
-};
-
-export default Skills;
+      <div className="skill-grid">
+        {skills.map((g, i) => (
+          <motion.div
+            key={g.group}
+            className="skill-card"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ delay: (i % 4) * 0.07 }}
+          >
+            <h3>{g.group}</h3>
+            <ul>{g.items.map((s) => <li key={s}>{s}</li>)}</ul>
+          </motion.div>
+        ))}
+      </div>
+    </Section>
+  )
+}

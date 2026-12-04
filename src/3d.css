@@ -1,0 +1,251 @@
+/* =========================================================
+   3D additions. Import AFTER your existing CSS:
+   import './3d.css';   (in App.jsx or main.jsx)
+   ========================================================= */
+
+/* ---------- Hero layout ---------- */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: 3rem;
+  max-width: 1180px; /* wider than default 1000px so the scene has room */
+}
+
+/* ---------- Hero 3D scene ---------- */
+.scene {
+  position: relative;
+  height: 440px;
+  perspective: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-stage {
+  position: relative;
+  width: 330px;
+  height: 330px;
+  transform-style: preserve-3d;
+}
+
+.pane {
+  position: absolute;
+  border-radius: 14px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(17, 17, 17, 0.82);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 40px rgba(59, 130, 246, 0.1);
+}
+
+.pane-back {
+  inset: 0;
+  transform: translateZ(-70px);
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(17, 17, 17, 0.7));
+}
+
+.pane-mid {
+  inset: 30px 10px 60px 30px;
+  transform: translateZ(10px);
+  overflow: hidden;
+}
+
+.pane-front {
+  right: -20px;
+  bottom: 10px;
+  width: 230px;
+  padding: 1rem 1.1rem;
+  transform: translateZ(70px);
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  border-color: var(--accent);
+}
+
+.pane-front code {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+.c-key { color: #93c5fd; }
+.c-str { color: #86efac; }
+
+.pane-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 1.4rem 1.2rem;
+}
+
+.pane-lines b {
+  height: 9px;
+  border-radius: 5px;
+  background: var(--border-color);
+}
+
+.pane-lines b:first-child {
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+.chip-wrap {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  background: rgba(10, 10, 10, 0.85);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ---------- Browser frame (hero + project screenshots) ---------- */
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.browser-bar i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-color);
+}
+
+.browser-url {
+  margin-left: 10px;
+  padding: 2px 10px;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 5px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+}
+
+/* ---------- Projects: 3D tilt + screenshots ---------- */
+.project-slot {
+  perspective: 1100px;
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 3;
+}
+
+/* Tilt is driven by framer-motion, so remove the old hover lift */
+.project-card.tilt:hover {
+  transform: none;
+}
+/* ...but framer sets inline transform, which wins anyway; this keeps non-JS fallback sane */
+
+.project-visual {
+  display: block;
+  height: auto;
+  padding: 1.2rem 1.2rem 0;
+}
+
+.browser-frame {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 10px 10px 0 0;
+  background: var(--bg-primary);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  transition: var(--transition);
+}
+
+.project-card:hover .browser-frame {
+  border-color: rgba(59, 130, 246, 0.55);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(59, 130, 246, 0.12);
+}
+
+.browser-screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+
+.project-shot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* slow "scroll" of the screenshot on hover */
+.project-card:hover .project-shot {
+  transform: scale(1.06);
+}
+
+.project-visual .project-arrow {
+  z-index: 4;
+  top: 2.1rem;
+  right: 2rem;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(10, 10, 10, 0.8);
+  font-size: 1rem;
+}
+
+.project-card {
+  min-height: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .scene {
+    height: 360px;
+    margin-top: 1rem;
+  }
+  .scene-stage {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .scene { height: 320px; }
+  .chip-wrap { display: none; }
+}
+
+/* ---------- Accessibility: respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .chip { animation: none; }
+  .project-shot,
+  .browser-frame { transition: none; }
+}
